@@ -296,21 +296,13 @@ print(industry_counts)
 
 # Create a bar chart
 plt.figure(figsize=(10, 6))
-
-industry_counts.plot(kind="bar")
+plt.bar(industry_counts.index, industry_counts.values)
 
 plt.title("Number of Loans by Industry")
 plt.xlabel("Industry")
 plt.ylabel("Number of Loans")
-
 plt.xticks(rotation=45)
 plt.tight_layout()
-
-# Save chart
-plt.savefig("charts/business_question_3.png")
-
-plt.show()
-plt.close()
 
 # Save chart
 plt.savefig("charts/business_question_3.png")
@@ -326,3 +318,5 @@ plt.close()
 df.to_csv("data/cleaned_finance.csv", index=False)
 
 print("\nCLEANED DATASET SAVED")
+
+python3 -c "import pandas as pd; import matplotlib.pyplot as plt; df=pd.read_csv('data/cleaned_finance.csv'); counts=df['industry'].value_counts(); plt.figure(figsize=(10,6)); counts.plot(kind='bar'); plt.title('Number of Loans by Industry'); plt.xlabel('Industry'); plt.ylabel('Number of Loans'); plt.xticks(rotation=45); plt.tight_layout(); plt.savefig('charts/business_question_3.png', dpi=150); plt.close()"
